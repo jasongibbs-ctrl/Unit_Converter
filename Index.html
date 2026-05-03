@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Unit Converter</title>
+
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: #111827;
+      padding: 30px;
+      border-radius: 20px;
+      width: 320px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    h1 {
+      font-size: 20px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+    }
+
+    input {
+      background: #1f2937;
+      color: white;
+    }
+
+    select {
+      background: #374151;
+      color: white;
+      cursor: pointer;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      background: #3b82f6;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #2563eb;
+    }
+
+    .swap {
+      background: #10b981;
+      margin-bottom: 10px;
+    }
+
+    .swap:hover {
+      background: #059669;
+    }
+
+    .result {
+      margin-top: 15px;
+      font-size: 18px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .error {
+      color: #f87171;
+      font-size: 14px;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Unit Converter</h1>
+
+    <input type="number" id="inputValue" placeholder="Enter value" />
+
+    <div class="row">
+      <select id="fromUnit">
+        <option value="km">Kilometers</option>
+        <option value="mi">Miles</option>
+      </select>
+
+      <select id="toUnit">
+        <option value="mi">Miles</option>
+        <option value="km">Kilometers</option>
+      </select>
+    </div>
+
+    <button class="swap" onclick="swapUnits()">Swap Units</button>
+
+    <div class="result" id="result">—</div>
+    <div class="error" id="error"></div>
+  </div>
+
+  <script>
+    const input = document.getElementById("inputValue");
+    const fromUnit = document.getElementById("fromUnit");
+    const toUnit = document.getElementById("toUnit");
+    const result = document.getElementById("result");
+    const error = document.getElementById("error");
+
+    function convert() {
+      const value = parseFloat(input.value);
+
+      if (isNaN(value)) {
+        result.textContent = "—";
+        error.textContent = "Enter a valid number";
+        return;
+      }
+
+      error.textContent = "";
+
+      let converted;
+
+      if (fromUnit.value === "km" && toUnit.value === "mi") {
+        converted = value * 0.621371;
+      } else if (fromUnit.value === "mi" && toUnit.value === "km") {
+        converted = value / 0.621371;
+      } else {
+        converted = value; // same unit
+      }
+
+      result.textContent = `${value} ${fromUnit.value} = ${converted.toFixed(2)} ${toUnit.value}`;
+    }
+
+    function swapUnits() {
+      const temp = fromUnit.value;
+      fromUnit.value = toUnit.value;
+      toUnit.value = temp;
+      convert();
+    }
+
+    // Auto-update on input change
+    input.addEventListener("input", convert);
+    fromUnit.addEventListener("change", convert);
+    toUnit.addEventListener("change", convert);
+  </script>
+
+</body>
+</html>
